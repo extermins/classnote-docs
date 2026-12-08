@@ -1,0 +1,26 @@
+name: 유저 스토리
+description: 새 유저 스토리 작성
+title: "[Story] "
+labels: ["user-story"]
+body:
+  - type: input
+    id: role
+    attributes:
+      label: 사용자 역할
+      placeholder: 예) 학생
+    validations:
+      required: true
+  - type: textarea
+    id: story
+    attributes:
+      label: 스토리
+      value: |
+        ~로서, 나는 ~하고 싶다. 왜냐하면 ~이기 때문이다.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 완료 조건
+      value: |
+        - [ ] 

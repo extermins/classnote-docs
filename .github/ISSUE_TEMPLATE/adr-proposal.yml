@@ -1,0 +1,25 @@
+name: ADR 제안
+description: 기술 결정이 필요한 사안 제안
+title: "[ADR] "
+labels: ["adr"]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: 배경
+      description: 어떤 문제 때문에 결정이 필요한가
+    validations:
+      required: true
+  - type: textarea
+    id: options
+    attributes:
+      label: 선택지
+      value: |
+        1. 
+        2. 
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 제안

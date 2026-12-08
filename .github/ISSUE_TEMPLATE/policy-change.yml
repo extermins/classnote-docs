@@ -1,0 +1,29 @@
+name: 정책 변경
+description: 기존 정책의 추가·변경·삭제 요청
+title: "[Policy] "
+labels: ["policy"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: 대상 정책 문서
+      placeholder: 예) 01-planning/policies/account.md
+    validations:
+      required: true
+  - type: textarea
+    id: before-after
+    attributes:
+      label: 변경 전 / 변경 후
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: 변경 이유
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: 코드 영향도
+      description: 영향을 받는 API, DB, 화면
