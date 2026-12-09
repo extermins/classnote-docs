@@ -1,0 +1,8 @@
+%% 회원 구조 — 수정 후 SVG를 다시 생성하세요 (04-conventions/docs/writing-guide.md 참고)
+flowchart LR
+  signup["일반 가입"] --> user(("회원 계정<br/>(한 종류)"))
+  owner["원장 가입<br/>개인 정보<br/>+ 학원 기본 정보<br/>+ 사업자등록번호"] --> user
+  owner -. 동시에 생성 .-> acadA["학원<br/>역할: 원장"]
+  user -- 학원 추가 등록 --> acadB["학원<br/>역할: 원장"]
+  user -- 학원 초대 수락 --> acadC["학원 소속<br/>역할:<br/>행정직원 / 강사 / 학생"]
+  user -- 보호자 연결<br/>(학부모) --> child(("자녀<br/>회원 계정"))
