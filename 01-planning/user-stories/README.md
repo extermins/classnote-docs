@@ -17,3 +17,14 @@
 ## 목록
 | ID | 역할 | 스토리 | 문서 |
 |---|---|---|---|
+| US-001 | 방문자 | 이메일로 가입하기 | [member/sign-up.md](member/sign-up.md) |
+| US-002 | 방문자 | 원장 가입으로 학원 만들기 | [owner/sign-up.md](owner/sign-up.md) |
+| US-003 | 회원 | 로그인·로그아웃 | [member/login.md](member/login.md) |
+| US-004 | 회원 | 비밀번호 재설정 | [member/password-reset.md](member/password-reset.md) |
+| US-005 | 회원 | 내 정보 수정 | [member/my-info.md](member/my-info.md) |
+| US-006 | 원장 | 학원 정보 수정 | [owner/academy-info.md](owner/academy-info.md) |
+| US-007 | 원장·행정직원 | 회원 초대하기 | [owner/invite.md](owner/invite.md) |
+| US-008 | 회원 | 초대 수락·거절 | [member/invitation-response.md](member/invitation-response.md) |
+| US-009 | 원장·행정직원 | 소속 회원 보기와 내보내기 | [owner/members.md](owner/members.md) |
+| US-021 | 원장 | 승인 결과 확인과 다시 제출 | [owner/academy-approval-result.md](owner/academy-approval-result.md) |
+| US-022 | 관리자 | 학원 승인·반려 | [admin/academy-approval.md](admin/academy-approval.md) |
