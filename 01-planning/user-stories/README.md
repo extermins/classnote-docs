@@ -26,5 +26,9 @@
 | US-007 | 원장·행정직원 | 회원 초대하기 | [owner/invite.md](owner/invite.md) |
 | US-008 | 회원 | 초대 수락·거절 | [member/invitation-response.md](member/invitation-response.md) |
 | US-009 | 원장·행정직원 | 소속 회원 보기와 내보내기 | [owner/members.md](owner/members.md) |
+| US-010 | 원장·행정직원 | 반 만들고 강사·학생 배정 | [owner/classes.md](owner/classes.md) |
+| US-011 | 원장·강사 | 유형 분류 관리 | [teacher/categories.md](teacher/categories.md) |
+| US-012 | 원장·강사 | 문제 등록 | [teacher/question-create.md](teacher/question-create.md) |
+| US-013 | 원장·강사 | 문제 찾기·수정·복제 | [teacher/question-manage.md](teacher/question-manage.md) |
 | US-021 | 원장 | 승인 결과 확인과 다시 제출 | [owner/academy-approval-result.md](owner/academy-approval-result.md) |
 | US-022 | 관리자 | 학원 승인·반려 | [admin/academy-approval.md](admin/academy-approval.md) |
