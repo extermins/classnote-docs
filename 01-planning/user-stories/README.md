@@ -34,5 +34,8 @@
 | US-015 | 원장·강사 | 시험지·정답지 인쇄 | [teacher/print.md](teacher/print.md) |
 | US-016 | 원장·강사 | 시험 배정 | [teacher/exam-assign.md](teacher/exam-assign.md) |
 | US-017 | 원장·강사 | 채점 입력과 결과 공개 | [teacher/grading.md](teacher/grading.md) |
+| US-018 | 학생 | 내 시험 결과 보기 | [student/results.md](student/results.md) |
+| US-019 | 학생 | 오답 노트로 복습하기 | [student/wrong-note.md](student/wrong-note.md) |
+| US-020 | 원장·행정직원·강사 | 시험 결과와 오답 분석 보기 | [teacher/analysis.md](teacher/analysis.md) |
 | US-021 | 원장 | 승인 결과 확인과 다시 제출 | [owner/academy-approval-result.md](owner/academy-approval-result.md) |
 | US-022 | 관리자 | 학원 승인·반려 | [admin/academy-approval.md](admin/academy-approval.md) |
