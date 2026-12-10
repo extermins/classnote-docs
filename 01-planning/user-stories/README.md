@@ -30,5 +30,9 @@
 | US-011 | 원장·강사 | 유형 분류 관리 | [teacher/categories.md](teacher/categories.md) |
 | US-012 | 원장·강사 | 문제 등록 | [teacher/question-create.md](teacher/question-create.md) |
 | US-013 | 원장·강사 | 문제 찾기·수정·복제 | [teacher/question-manage.md](teacher/question-manage.md) |
+| US-014 | 원장·강사 | 시험지 만들기 | [teacher/exam-paper.md](teacher/exam-paper.md) |
+| US-015 | 원장·강사 | 시험지·정답지 인쇄 | [teacher/print.md](teacher/print.md) |
+| US-016 | 원장·강사 | 시험 배정 | [teacher/exam-assign.md](teacher/exam-assign.md) |
+| US-017 | 원장·강사 | 채점 입력과 결과 공개 | [teacher/grading.md](teacher/grading.md) |
 | US-021 | 원장 | 승인 결과 확인과 다시 제출 | [owner/academy-approval-result.md](owner/academy-approval-result.md) |
 | US-022 | 관리자 | 학원 승인·반려 | [admin/academy-approval.md](admin/academy-approval.md) |
