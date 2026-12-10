@@ -18,3 +18,7 @@
 ## 목록
 | 문서 | 내용 |
 |---|---|
+| [account.md](account.md) | 계정: 가입 여부, 확인 코드 제한, 로그인 시도 제한, 소셜 가입 이메일 (P-001~P-011) |
+| [academy.md](academy.md) | 학원과 소속: 초대 만료, 원장 (P-012~P-015) |
+| [academy-approval.md](academy-approval.md) | 학원 승인: 사업자등록번호 중복, 학원 이름, 등록증 파일 보관, 승인되지 않은 학원 (P-016~P-023) |
+| [question.md](question.md) | 문제: 이미지 형식·크기·개수, 보기 권한, 정리 (P-024~P-031) |
