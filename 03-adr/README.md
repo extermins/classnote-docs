@@ -29,3 +29,4 @@
 | [0001](0001-member-structure.md) | 회원 구조 | 승인 | 2026-12-09 |
 | [0002](0002-delivery-web.md) | 제공 방식: 반응형 웹 | 승인 | 2026-12-09 |
 | [0003](0003-question-body-format.md) | 문제 본문 저장 형식 | 승인 | 2026-12-10 |
+| [0004](0004-auth-jwt-rtr.md) | 인증 방식: JWT + Refresh Token Rotation | 승인 | 2026-12-10 |
