@@ -1,0 +1,74 @@
+%% MVP 유저 플로우 (유저 스토리 US-001~022) — 수정 후 SVG를 다시 생성하세요 (04-conventions/docs/writing-guide.md 참고)
+flowchart TB
+  subgraph P1["① 가입과 학원 승인"]
+    direction LR
+    V(["방문자"]) --> U001["US-001<br/>이메일로 가입"]
+    V --> U002["US-002<br/>원장 가입<br/>(학원 등록증 제출)"]
+    U002 --> U022{"US-022<br/>관리자<br/>승인·반려"}
+    U022 -- 반려 --> U021["US-021<br/>반려 사유 확인<br/>다시 제출"]
+    U021 --> U022
+  end
+
+  subgraph P2["② 학원 구성"]
+    direction LR
+    U007["US-007<br/>행정직원·강사·학생<br/>초대 (7일 만료)"] --> U008["US-008<br/>초대 수락·거절"]
+    U008 -- 수락 --> M(["학원 소속"])
+    M --> U010["US-010<br/>반 만들기<br/>강사·학생 배정"]
+  end
+
+  subgraph P3["③ 문제와 시험지"]
+    direction LR
+    U011["US-011<br/>유형 분류 관리"] --> U012["US-012<br/>문제 등록<br/>(수식·이미지)"]
+    U012 --> U013["US-013<br/>문제 찾기<br/>수정·복제"]
+    U013 --> U014["US-014<br/>시험지 만들기<br/>(순서·배점)"]
+  end
+
+  subgraph P4["④ 시험과 채점"]
+    direction LR
+    U016["US-016<br/>시험 배정<br/>(반·날짜)"] --> U015["US-015<br/>시험지·정답지 인쇄"]
+    U015 --> PAPER(["종이 시험"])
+    PAPER --> U017["US-017<br/>채점 입력<br/>(맞음/틀림/미응시)"]
+    U017 --> PUB{{"결과 공개<br/>학생에게 이메일"}}
+  end
+
+  subgraph P5["⑤ 결과와 복습"]
+    direction LR
+    U018["US-018<br/>내 시험 결과"] --> U019["US-019<br/>오답 노트로 복습<br/>(다음 시험에서<br/>다시 틀리면<br/>복습 완료 해제)"]
+    U020["US-020<br/>시험 결과와<br/>오답 분석<br/>(원장·행정직원<br/>·강사)"]
+  end
+
+  U022 -- 승인 --> P2
+  U001 -. 초대를 기다림 .-> U008
+  P2 --> P4
+  P3 --> P4
+  PUB --> U018
+  PUB --> U020
+
+  subgraph ANY["언제든 쓰는 기능"]
+    direction LR
+    U003["US-003<br/>로그인·로그아웃"] ~~~ U004["US-004<br/>비밀번호 재설정"] ~~~ U005["US-005<br/>내 정보 수정"] ~~~ U006["US-006<br/>학원 정보 수정"] ~~~ U009["US-009<br/>소속 회원 보기<br/>내보내기"]
+  end
+  P5 ~~~ ANY
+
+  subgraph LEG["역할"]
+    direction LR
+    L1["방문자·회원"]:::member ~~~ L2["관리자"]:::admin ~~~ L3["원장"]:::owner ~~~ L4["원장·행정직원"]:::staff ~~~ L5["원장·강사"]:::teacher ~~~ L6["학생"]:::student
+  end
+  LEG ~~~ P1
+
+  classDef member fill:#F1F5F9,stroke:#64748B,color:#0F172A
+  classDef admin fill:#FDE2E2,stroke:#DC2626,color:#450A0A
+  classDef owner fill:#FEF3C7,stroke:#D97706,color:#451A03
+  classDef staff fill:#DCFCE7,stroke:#16A34A,color:#052E16
+  classDef teacher fill:#DBEAFE,stroke:#2563EB,color:#172554
+  classDef student fill:#F3E8FF,stroke:#9333EA,color:#3B0764
+  classDef point fill:#FFFFFF,stroke:#94A3B8,stroke-dasharray:4 3,color:#334155
+
+  class V,M,PAPER point
+  class U001,U008,U003,U004,U005 member
+  class U022 admin
+  class U002,U021,U006 owner
+  class U007,U010,U009 staff
+  class U011,U012,U013,U014,U015,U016,U017,PUB teacher
+  class U018,U019 student
+  class U020 staff

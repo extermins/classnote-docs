@@ -14,6 +14,11 @@
 ## 예시
 [_templates/examples/user-story.md](../../_templates/examples/user-story.md)
 
+## 흐름
+MVP 스토리가 어떤 순서로 이어지는지 보여 주는 그림입니다. 원본은 [images/user-flow.mmd](images/user-flow.mmd)입니다.
+
+![MVP 유저 플로우](images/user-flow.svg)
+
 ## 목록
 | ID | 역할 | 스토리 | 문서 |
 |---|---|---|---|
