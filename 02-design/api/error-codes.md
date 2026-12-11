@@ -69,7 +69,7 @@
 | 409 | `CATEGORY_HAS_SUB_CATEGORIES` | 세부유형이 남은 유형 | US-011 |
 | 400 | `FILE_TYPE_NOT_ALLOWED` | 허용하지 않는 파일 형식 | P-024, US-002 |
 | 413 | `FILE_TOO_LARGE` | 파일 크기를 넘음 | P-025, US-002 |
-| 429 | `FILE_UPLOAD_LIMIT` | 등록증 올리기 요청 제한 | |
+| 429 | `FILE_UPLOAD_LIMIT` | 등록증 올리기 요청 제한 (같은 IP에서 1시간에 20번, 24시간에 50번) | |
 | 400 | `QUESTION_IMAGE_LIMIT` | 문제 하나에 이미지가 10개를 넘음 | P-026 |
 | 400 | `QUESTION_IMAGE_INVALID` | 쓸 수 없는 이미지 ID | P-028, P-029 |
 | 409 | `QUESTION_IN_USE` | 시험지에 들어간 문제. `details.paperCount` | FR-038 |

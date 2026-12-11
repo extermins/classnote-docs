@@ -8,7 +8,7 @@
 
 ## 작성 형식
 - 양식: [_templates/policy.md](../../_templates/policy.md)
-- 주제별로 파일 하나씩 만듭니다: `account.md`, `note.md`, `privacy.md`
+- 주제별로 파일 하나씩 만듭니다: `account.md`, `question.md`
 - 규칙 하나에 ID(P-001) 하나를 붙입니다. 코드나 다른 문서에서 이 ID로 규칙을 가리킵니다.
 - 이미 정한 규칙을 바꿀 때는 **정책 변경** Issue를 먼저 만들고, 변경 이력 표에 Issue 번호를 남깁니다.
 
