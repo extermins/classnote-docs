@@ -1,0 +1,37 @@
+%% 화면 흐름 2: 학원 안의 화면 (메뉴에서 들어가는 화면은 screen-flow.md의 메뉴 표) — 수정 후 SVG를 다시 생성하세요 (04-conventions/docs/writing-guide.md 참고)
+flowchart TB
+  subgraph M["학원 · 반"]
+    direction LR
+    S102["SCR-102<br/>소속 회원"] --> S103["SCR-103<br/>회원 초대"]
+    S110["SCR-110<br/>반 목록"] --> S111["SCR-111<br/>반"]
+    S101["SCR-101<br/>학원 설정"]
+  end
+  subgraph Q["문제 · 시험지"]
+    direction LR
+    S200["SCR-200<br/>유형 분류"]
+    S201["SCR-201<br/>문제 목록"] --> S202["SCR-202<br/>문제 등록"]
+    S201 --> S203["SCR-203<br/>문제 보기"] --> S204["SCR-204<br/>문제 수정"]
+    S210["SCR-210<br/>시험지 목록"] --> S211["SCR-211<br/>시험지 만들기"]
+    S210 --> S212["SCR-212<br/>시험지 보기"] --> S213["SCR-213<br/>시험지 수정"]
+    S212 --> S214["SCR-214<br/>시험지 인쇄"]
+    S212 --> S215["SCR-215<br/>정답지 인쇄"]
+  end
+  subgraph E["시험 · 결과"]
+    direction LR
+    S300["SCR-300<br/>시험 목록"] --> S301["SCR-301<br/>시험 배정"]
+    S300 --> S302["SCR-302<br/>시험"] --> S303["SCR-303<br/>채점"]
+    S303 -- 결과 공개 --> S304["SCR-304<br/>시험 결과"]
+    S302 -- 공개된 시험 --> S304
+    S310["SCR-310<br/>오답 분석"]
+  end
+  subgraph ST["학생"]
+    direction LR
+    S400["SCR-400<br/>내 시험 결과 목록"] --> S401["SCR-401<br/>내 시험 결과"]
+    S401 -- 틀린 문제 --> S402["SCR-402<br/>오답 노트"]
+  end
+  M ~~~ Q ~~~ E ~~~ ST
+  S212 -. 이 시험지로 시험 배정 .-> S301
+
+  classDef point fill:#FFFFFF,stroke:#94A3B8,stroke-dasharray:4 3,color:#334155
+  classDef student fill:#F3E8FF,stroke:#9333EA,color:#3B0764
+  class S400,S401,S402 student

@@ -1,0 +1,28 @@
+%% 화면 흐름 1: 로그인과 시작 화면 — 수정 후 SVG를 다시 생성하세요 (04-conventions/docs/writing-guide.md 참고)
+flowchart TB
+  MAIL(["메일의 로그인 링크<br/>(초대, 승인 결과, 결과 공개)"]) --> S001
+  S001["SCR-001<br/>로그인"] -- 가입하기 --> S002["SCR-002<br/>가입"]
+  S002 -- 원장 가입 --> S003["SCR-003<br/>원장 가입"]
+  S001 -- 비밀번호를 잊음 --> S004["SCR-004<br/>비밀번호 재설정"]
+  S004 -- 재설정 완료 --> S001
+  S002 -- 가입 완료 --> S006
+  S003 -- 가입 완료 --> S007
+  S001 -. 카카오·구글 (선택) .-> S009["SCR-009<br/>소셜 가입 정보 입력"]
+  S009 -. 일반 가입 .-> S006
+  S009 -. 원장 가입 .-> S007
+  S001 -- 로그인 --> START{"계정 상태"}
+  START -- 소속 학원 없음 --> S006["SCR-006<br/>소속 학원 없음<br/>받은 초대"]
+  START -- 승인 대기·반려 학원의 원장 --> S007["SCR-007<br/>학원 승인 상태"]
+  START -- 소속 회원 --> S100["SCR-100<br/>내 학원<br/>(역할의 첫 화면)"]
+  START -- 관리자 --> S500["SCR-500<br/>학원 목록"]
+  S006 -- 초대 수락 --> S100
+  S007 -- 반려됨 --> S008["SCR-008<br/>학원 다시 제출"]
+  S008 -- 다시 제출 --> S007
+  S007 -- 승인된 뒤 새로 열기 --> S100
+  S500 --> S501["SCR-501<br/>학원 심사"]
+  S501 -- 승인·반려 --> S500
+
+  classDef point fill:#FFFFFF,stroke:#94A3B8,stroke-dasharray:4 3,color:#334155
+  classDef admin fill:#FDE2E2,stroke:#DC2626,color:#450A0A
+  class MAIL,START point
+  class S500,S501 admin
