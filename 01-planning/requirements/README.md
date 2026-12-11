@@ -4,7 +4,7 @@
 | 문서 | 무엇을 적나 | 언제 추가하나 |
 |---|---|---|
 | [functional.md](functional.md) | 시스템이 **해야 하는 기능** | 새 기능을 하기로 정했을 때 |
-| [non-functional.md](non-functional.md) | 기능은 아니지만 지켜야 할 **품질 기준** (성능, 보안, 호환성) | 기준이 생겼을 때 |
+| [non-functional.md](non-functional.md) | 기능은 아니지만 지켜야 할 **품질 기준** (호환성, 성능, 보안, 운영, 접근성) | 기준이 생겼을 때 |
 | [out-of-scope.md](out-of-scope.md) | 이번 버전에서 **하지 않기로 한 것** | 하지 않기로 결정했을 때 |
 
 ## 작성 형식
