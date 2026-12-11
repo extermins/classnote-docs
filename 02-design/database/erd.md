@@ -50,7 +50,7 @@
 | `question_images` | 문제 이미지 정보. 저장 전에는 `question_id`가 없다 | P-024~P-031 |
 | `exam_papers`, `exam_paper_questions` | 시험지와 시험지 문제(순서, 배점, 여백) | US-014 |
 | `exams` | 시험. `published_at`이 있으면 결과 공개. 학원은 반으로 찾는다 | US-016, US-017 |
-| `exam_attempts` | 응시. 채점을 시작할 때 만든다 | FR-060 |
+| `exam_attempts` | 응시. 채점을 시작할 때 만든다. 학생이 결과를 처음 연 시각(`viewed_at`)으로 "새 결과"를 표시한다 | FR-060, US-018 |
 | `answer_results` | 채점 결과. 비어 있는 칸은 행이 없다 | US-017 |
 | `review_marks` | 복습 완료 표시 | US-019 |
 
