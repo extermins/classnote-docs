@@ -17,3 +17,8 @@
 | 테스트 | Jest, supertest | | ADR 0005 |
 | 배포 | Vercel(프론트), AWS EC2 + Docker(백엔드), AWS ECR | | ADR 0005 |
 | CI/CD | GitHub Actions | | ADR 0005 |
+| HTTPS | Caddy (Let's Encrypt 자동 인증서) | | [시스템 구성](system-overview.md) |
+| 비밀 값 | AWS Systems Manager Parameter Store | | [시스템 구성](system-overview.md) |
+| 로그 | AWS CloudWatch Logs | | [시스템 구성](system-overview.md) |
+| 예약 작업 | node-cron (be 프로세스 안) | | [시스템 구성](system-overview.md) |
+| 파일 받기, 이미지 처리 | multer, sharp | | [파일 API](../api/files.md) |

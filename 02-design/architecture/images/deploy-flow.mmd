@@ -1,0 +1,18 @@
+%% 배포 흐름 — 수정 후 SVG를 다시 생성하세요 (04-conventions/docs/writing-guide.md 참고)
+flowchart LR
+  subgraph BE["be 저장소"]
+    direction TB
+    b1["PR · push"] --> b2["GitHub Actions<br/>타입 검사 · Jest · supertest<br/>(PostgreSQL 컨테이너)"]
+    b2 -- "main에 합쳐짐" --> b3["Docker 이미지 빌드<br/>태그: 커밋 해시"]
+    b3 --> b4["ECR에 올림<br/>(OIDC로 AWS 로그인)"]
+    b4 --> b5["SSM Run Command로 EC2에서<br/>새 이미지 받기"]
+    b5 --> b6["prisma migrate deploy"]
+    b6 --> b7["새 컨테이너로 바꾸기"]
+    b7 --> b8{"/health 확인"}
+    b8 -- 실패 --> b9["이전 이미지로 되돌리기"]
+  end
+  subgraph FE["fe 저장소"]
+    direction TB
+    f1["PR"] --> f2["Vercel 미리보기<br/>빌드 · 로그인 없는 화면"]
+    f3["main에 합쳐짐"] --> f4["Vercel 운영 배포<br/>app.도메인"]
+  end

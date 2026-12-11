@@ -1,0 +1,37 @@
+%% 시스템 구성도 — 수정 후 SVG를 다시 생성하세요 (04-conventions/docs/writing-guide.md 참고)
+flowchart TB
+  user(["브라우저<br/>PC · 태블릿 · 휴대폰"])
+  subgraph V["Vercel"]
+    fe["fe: Next.js<br/>app.도메인"]
+  end
+  subgraph AWS["AWS 서울 리전 (ap-northeast-2)"]
+    subgraph EC2["EC2 · Docker Compose"]
+      caddy["Caddy<br/>api.도메인 · HTTPS"]
+      api["be: Express<br/>API + 메일·정리 작업"]
+    end
+    rds[("RDS PostgreSQL<br/>외부 접속 막음 · 백업 7일")]
+    s3[("S3 비공개 버킷<br/>버전 관리 7일")]
+    ssm["Parameter Store<br/>비밀 값"]
+    ecr["ECR<br/>be 이미지"]
+    cw["CloudWatch Logs"]
+  end
+  resend["Resend<br/>메일 발송"]
+  gha["GitHub Actions"]
+  gh["GitHub<br/>fe · be 저장소"]
+
+  user -- 화면 --> fe
+  user -- "API 요청 · refresh token 쿠키" --> caddy
+  user -. "서명 URL로 파일 보기" .-> s3
+  caddy --> api
+  api --> rds
+  api -- 파일 저장 --> s3
+  api -- 메일 --> resend
+  api -- 시작할 때 비밀 값 읽기 --> ssm
+  api -. 로그 .-> cw
+  gh -- push --> gha
+  gha -- 이미지 --> ecr
+  ecr -- 새 이미지 --> EC2
+  gh -- push --> V
+
+  classDef ext fill:#FFFFFF,stroke:#94A3B8,stroke-dasharray:4 3,color:#334155
+  class user,resend,gh,gha ext

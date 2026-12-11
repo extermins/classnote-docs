@@ -16,7 +16,7 @@
 | access token | JWT, HS256, 수명 15분. 담는 것: `sub`(회원 또는 관리자 ID), `kind`(`member` / `admin`), `iat`, `exp`. 이메일과 이름은 담지 않는다 (NFR-016). JWT 헤더의 `typ`과 헷갈리지 않게 `kind`라고 쓴다 |
 | access token 보관 | 프론트 메모리. `Authorization: Bearer` 헤더로 보낸다. 새로고침하면 사라지므로 페이지를 열 때 갱신부터 한다 |
 | access token 미리 갱신 | 프론트가 만료 1분 전에 갱신한다. 401을 받았을 때의 갱신은 안전망이다 |
-| 서명 키 | 서버 비밀 키 하나, 환경 변수로 넣는다. 관리 방법은 [시스템 구성](../architecture/)(#20)에서 정한다 |
+| 서명 키 | 서버 비밀 키 하나, 환경 변수로 넣는다. 보관과 바꾸는 방법은 [시스템 구성](../architecture/system-overview.md)의 "환경" |
 | refresh token | 서버가 만드는 불투명한 무작위 값. DB에는 해시만 저장한다 (`refresh_tokens.token_hash`) |
 | refresh token 쿠키 | `HttpOnly; Secure; SameSite=Strict; Path=/auth`. `Domain`을 붙이지 않아 API 주소에만 간다 |
 | 로그인 상태 유지 | 고르면 만료 시각이 있는 쿠키(로그인하고 30일). 14일 동안 쓰지 않으면 서버가 끊는다. 고르지 않으면 세션 쿠키이고, 서버에서는 로그인하고 1일이 지나면 끊는다 |
