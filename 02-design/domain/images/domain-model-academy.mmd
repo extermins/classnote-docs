@@ -1,0 +1,38 @@
+%% 도메인 모델 1: 회원·학원·반 — 수정 후 SVG를 다시 생성하세요 (04-conventions/docs/writing-guide.md 참고)
+classDiagram
+  direction LR
+  class User["회원"]
+  class Admin["관리자"]
+  class Academy["학원"] {
+    승인 상태
+  }
+  class Certificate["학원 등록증"]
+  class Review["승인 기록"] {
+    결과, 사유, 처리 시각
+  }
+  class Membership["소속"] {
+    역할
+  }
+  class Invitation["초대"] {
+    역할, 상태, 만료 시각
+  }
+  class Class["반"] {
+    진행 중 / 종료
+  }
+  class ClassTeacher["담당"]
+  class Enrollment["수강"] {
+    시작일, 종료일
+  }
+
+  User "1" -- "0..*" Membership
+  Academy "1" -- "1..*" Membership
+  Academy "1" -- "1" Certificate
+  Academy "1" -- "0..*" Review
+  Admin "1" -- "0..*" Review : 처리
+  Academy "1" -- "0..*" Invitation
+  User "1" -- "0..*" Invitation : 받음
+  Academy "1" -- "0..*" Class
+  Class "1" -- "0..*" ClassTeacher
+  User "1" -- "0..*" ClassTeacher : 강사
+  Class "1" -- "0..*" Enrollment
+  User "1" -- "0..*" Enrollment : 학생

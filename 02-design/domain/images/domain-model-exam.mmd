@@ -1,0 +1,51 @@
+%% 도메인 모델 2: 분류·문제·시험 — 수정 후 SVG를 다시 생성하세요 (04-conventions/docs/writing-guide.md 참고)
+classDiagram
+  direction LR
+  class Unit["세부단원"]
+  class SubUnit["세부분류"]
+  class Category["유형"]
+  class SubCategory["세부유형"]
+  class Academy["학원"]
+  class Question["문제"] {
+    본문, 문제 유형, 보기
+    정답, 해설
+  }
+  class QuestionImage["문제 이미지"]
+  class ExamPaper["시험지"]
+  class ExamPaperQuestion["시험지 문제"] {
+    순서, 배점, 여백
+  }
+  class Exam["시험"] {
+    시험 날짜, 응시 방식
+    상태
+  }
+  class Class["반"]
+  class Attempt["응시"] {
+    응시 / 미응시
+  }
+  class Student["회원(학생)"]
+  class AnswerResult["채점 결과"] {
+    맞음 / 틀림
+  }
+  class ReviewDone["복습 완료"]
+
+  Unit "1" -- "0..*" SubUnit
+  Category "1" -- "0..*" SubCategory
+  Academy "1" -- "0..*" Category
+  Academy "1" -- "0..*" Question
+  Question "0..*" -- "1" Unit
+  Question "0..*" -- "0..1" SubUnit
+  Question "0..*" -- "1" Category
+  Question "0..*" -- "0..1" SubCategory
+  Question "1" -- "0..*" QuestionImage
+  Academy "1" -- "0..*" ExamPaper
+  ExamPaper "1" -- "1..*" ExamPaperQuestion
+  Question "1" -- "0..*" ExamPaperQuestion
+  ExamPaper "1" -- "0..*" Exam
+  Class "1" -- "0..*" Exam
+  Exam "1" -- "0..*" Attempt
+  Student "1" -- "0..*" Attempt
+  Attempt "1" -- "0..*" AnswerResult
+  ExamPaperQuestion "1" -- "0..*" AnswerResult
+  Student "1" -- "0..*" ReviewDone
+  Question "1" -- "0..*" ReviewDone

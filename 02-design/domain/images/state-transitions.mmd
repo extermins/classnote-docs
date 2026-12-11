@@ -1,0 +1,62 @@
+%% 상태 전이 — 수정 후 SVG를 다시 생성하세요 (04-conventions/docs/writing-guide.md 참고)
+%% 상자 사이에는 화살표가 없다. 상자마다 다른 개념의 상태이고, 화살표는 그 개념 안에서만 상태가 바뀌는 것을 뜻한다
+flowchart TB
+  subgraph A["학원"]
+    direction LR
+    a0(( )) -- 원장 가입 --> a1[승인 대기]
+    a1 -- 관리자 승인 --> a2[승인]
+    a1 -- 관리자 반려<br/>(사유) --> a3[반려]
+    a3 -- 원장이<br/>다시 제출 --> a1
+  end
+  subgraph I["초대"]
+    direction LR
+    i0(( )) -- 원장·행정직원이<br/>보냄 --> i1[대기 중]
+    i1 -- 회원이 수락 --> i2[수락]
+    i1 -- 회원이 거절 --> i3[거절됨]
+    i1 -- 보내고 7일 --> i4[만료됨]
+  end
+  subgraph M["소속"]
+    direction LR
+    m0(( )) -- 초대 수락 --> m1[소속 중]
+    m1 -- 내보냄 --> m2[내보냄]
+    m2 -- 다시 초대받아<br/>수락 --> m1
+  end
+  subgraph C["반"]
+    direction LR
+    c0(( )) -- 만들기 --> c1[진행 중]
+    c1 -- 종료<br/>(배정 모두 해제) --> c2[종료]
+    c2 -- 다시 열기 --> c1
+  end
+  subgraph P["시험지"]
+    direction LR
+    p0(( )) -- 만들기 --> p1[고칠 수 있음]
+    p1 -- 채점을 시작한<br/>시험이 생김 --> p2[잠김]
+    p2 -- 그런 시험이<br/>모두 없어짐 --> p1
+  end
+  subgraph E["시험"]
+    direction LR
+    e0(( )) -- 시험 배정 --> e1[채점 전]
+    e1 -- 첫 칸 입력 또는<br/>미응시 표시<br/>(대상 학생 확정) --> e2[채점 중]
+    e2 -- 입력을<br/>모두 비움 --> e1
+    e2 -- 빈칸 없이 공개<br/>(학생에게 메일) --> e3[결과 공개]
+    e1 & e2 -- 삭제 --> e9([지워짐])
+  end
+  subgraph T["응시 (대상 학생마다)"]
+    direction LR
+    t0(( )) -- 대상 학생 --> t1[응시]
+    t1 -- 미응시 표시<br/>(공개 전만) --> t2[미응시]
+    t2 -- 응시로 바꿈<br/>(공개 뒤에도) --> t1
+  end
+  subgraph R["오답 노트의 문제 (학생마다)"]
+    direction LR
+    r0(( )) -- 공개된 시험에서<br/>틀림 --> r1[복습 중]
+    r1 -- 학생이 표시 --> r2[복습 완료]
+    r2 -- 학생이 해제 또는<br/>다음 시험에서 또 틀림 --> r1
+    r1 & r2 -- 틀린 횟수 0<br/>(채점이 고쳐짐) --> r9([빠짐])
+  end
+  A ~~~ I ~~~ M ~~~ C ~~~ P ~~~ E ~~~ T ~~~ R
+
+  classDef start fill:#334155,stroke:#334155
+  classDef gone fill:#F1F5F9,stroke:#94A3B8,stroke-dasharray:4 3,color:#475569
+  class a0,i0,m0,c0,p0,e0,t0,r0 start
+  class e9,r9 gone
