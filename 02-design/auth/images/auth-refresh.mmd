@@ -1,0 +1,26 @@
+%% 인증 흐름 2: 토큰 갱신 — 수정 후 SVG를 다시 생성하세요 (04-conventions/docs/writing-guide.md 참고)
+sequenceDiagram
+  autonumber
+  participant T as 탭 여러 개
+  participant L as Web Locks<br/>(브라우저)
+  participant A as API
+  participant D as DB
+  T->>A: 요청 (만료된 access token)
+  A-->>T: 401 만료
+  T->>L: 갱신 잠금 요청 (모든 탭이 함께 씀)
+  L-->>T: 한 탭만 잠금을 얻고 나머지는 기다림
+  T->>A: POST /auth/refresh (쿠키 R1)
+  A->>D: R1 해시로 찾기
+  alt 없음, 없앤 토큰, 만료
+    A-->>T: 401 → 로그인 화면
+  else 이미 회전됨, 10초 안
+    A-->>T: 409 이미 갱신됨 → 새 쿠키로 다시 갱신
+  else 이미 회전됨, 10초 지남 (재사용)
+    A->>D: 같은 묶음 토큰 모두 없앰
+    A-->>T: 401 → 로그인 화면
+  else 정상
+    A->>D: R1에 회전한 시각 기록<br/>같은 묶음으로 R2 저장 (절대 만료는 그대로)
+    A-->>T: 200 새 access token<br/>Set-Cookie R2
+  end
+  T->>L: 잠금 풀기
+  Note over T: 기다리던 탭은 새 access token으로<br/>원래 요청을 다시 보낸다

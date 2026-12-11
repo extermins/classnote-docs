@@ -1,0 +1,29 @@
+%% 인증 흐름 4: 소셜 로그인 (선택, FR-005~FR-008) — 수정 후 SVG를 다시 생성하세요 (04-conventions/docs/writing-guide.md 참고)
+sequenceDiagram
+  autonumber
+  participant B as 브라우저
+  participant A as API
+  participant K as 카카오·구글
+  participant D as DB
+  B->>A: GET /auth/oauth/kakao/start
+  A-->>B: state·PKCE 쿠키 (SameSite=Lax, 10분)<br/>제공자 화면으로 이동
+  B->>K: 로그인하고 동의
+  K-->>B: API 콜백으로 이동 (code, state)
+  B->>A: GET /auth/oauth/kakao/callback
+  A->>A: state 확인
+  A->>K: code를 토큰으로 바꾸고<br/>제공자 ID, 이메일 받기
+  A->>D: (제공자, 제공자 ID)로 소셜 계정 찾기
+  alt 연결된 회원이 있음
+    A->>D: refresh token 저장
+    A-->>B: Set-Cookie refresh token → app으로 이동
+    Note over B: app이 /auth/refresh로 access token을 받는다
+  else 인증된 이메일이고 가입되지 않음
+    A-->>B: 가입 대기 쿠키 (서명, 10분) → app 가입 화면
+    B->>A: POST /auth/oauth/signup<br/>이름 (원장 가입은 학원 정보도)
+    A->>D: 회원(비밀번호 없음) + 소셜 계정 저장
+    A-->>B: Set-Cookie refresh token
+  else 이메일을 못 받았거나 인증되지 않음
+    A-->>B: 가입 대기 쿠키 → 이메일 입력과 확인 코드 (P-010)
+  else 이미 가입된 이메일
+    A-->>B: 자동 연결하지 않음<br/>이메일로 로그인한 뒤 연결하라는 안내 (FR-007)
+  end

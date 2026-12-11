@@ -1,0 +1,26 @@
+%% 인증 흐름 1: 로그인과 페이지 열기 — 수정 후 SVG를 다시 생성하세요 (04-conventions/docs/writing-guide.md 참고)
+sequenceDiagram
+  autonumber
+  participant B as 브라우저 (app)
+  participant A as API (api)
+  participant D as DB
+  B->>A: POST /auth/login<br/>이메일, 비밀번호, 로그인 상태 유지
+  A->>D: 이 IP의 최근 실패 10개 (P-008)
+  alt 10개가 1시간 안에 몰렸고<br/>마지막 실패에서 1시간 안
+    A-->>B: 429 IP 막힘<br/>다시 할 수 있는 시각 = 마지막 실패 + 1시간
+  end
+  A->>D: 이메일로 회원, 없으면 관리자 찾기
+  alt 계정이 잠김 (P-007)
+    A-->>B: 429 잠김 + 재설정 안내 (P-009)
+  end
+  A->>A: 비밀번호 해시 비교<br/>(계정이 없어도 가짜 해시와 비교)
+  alt 틀림
+    A->>D: 실패 기록 (IP), 연속 실패 +1<br/>5번째면 15분 잠금
+    A-->>B: 401 "이메일 또는 비밀번호가 맞지 않습니다"
+  else 맞음
+    A->>D: 연속 실패 0으로<br/>refresh token 저장 (새 묶음)
+    A-->>B: 200 access token (15분)<br/>Set-Cookie refresh token
+  end
+  Note over B: access token은 메모리에만 둔다
+  B->>A: 새로고침하거나 새 탭을 열면<br/>POST /auth/refresh (쿠키)
+  A-->>B: 새 access token + 새 쿠키
