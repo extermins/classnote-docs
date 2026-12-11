@@ -1,0 +1,78 @@
+%% ERD 1: 계정·인증 — 수정 후 SVG를 다시 생성하세요 (04-conventions/docs/writing-guide.md 참고)
+erDiagram
+  users ||--o{ refresh_tokens : "로그인"
+  users ||--o{ social_accounts : "연결 (선택 FR)"
+  admins ||--o{ refresh_tokens : "로그인"
+  users["users 회원"] {
+    uuid id PK "ID"
+    text email UK "이메일 · 소문자"
+    text password_hash "비밀번호 해시 · 소셜로만 가입하면 없음"
+    text name "이름 · 1~20자"
+    int failed_login_count "연속 실패 횟수 · P-007"
+    timestamptz locked_until "잠금 해제 시각 · P-007"
+    timestamptz created_at "만든 시각"
+    timestamptz updated_at "고친 시각"
+  }
+  social_accounts["social_accounts 소셜 계정"] {
+    uuid id PK "ID"
+    uuid user_id FK "회원"
+    text provider "제공자 · KAKAO / GOOGLE"
+    text provider_user_id "제공자 쪽 ID"
+    text email "제공자가 준 이메일"
+    timestamptz created_at "만든 시각"
+  }
+  admins["admins 관리자"] {
+    uuid id PK "ID"
+    text email UK "이메일"
+    text password_hash "비밀번호 해시"
+    text name "이름"
+    int failed_login_count "연속 실패 횟수"
+    timestamptz locked_until "잠금 해제 시각"
+    timestamptz created_at "만든 시각"
+    timestamptz updated_at "고친 시각"
+  }
+  refresh_tokens["refresh_tokens refresh token"] {
+    uuid id PK "ID"
+    uuid user_id FK "회원 · 관리자와 둘 중 하나"
+    uuid admin_id FK "관리자 · 회원과 둘 중 하나"
+    uuid family_id "회전 묶음 ID"
+    text token_hash UK "토큰 해시"
+    boolean is_remembered "로그인 상태 유지 여부"
+    timestamptz expires_at "만료 시각 · 절대 만료"
+    timestamptz last_used_at "마지막 사용 시각 · 14일 미사용"
+    timestamptz used_at "회전한 시각"
+    timestamptz revoked_at "없앤 시각"
+    text user_agent "브라우저 정보"
+    timestamptz created_at "만든 시각"
+  }
+  email_codes["email_codes 확인 코드"] {
+    uuid id PK "ID"
+    text email "이메일"
+    text purpose "용도 · SIGNUP / RESET"
+    text code_hash "코드 해시"
+    int failed_count "틀린 횟수 · P-002"
+    text send_status "발송 결과 · SENT / FAILED"
+    inet ip "요청 IP · P-005"
+    timestamptz expires_at "만료 시각 · 10분"
+    timestamptz used_at "사용한 시각"
+    timestamptz created_at "만든 시각"
+  }
+  login_failures["login_failures 로그인 실패"] {
+    uuid id PK "ID"
+    inet ip "IP · P-008"
+    text email "입력한 이메일"
+    timestamptz created_at "만든 시각"
+  }
+  mail_outbox["mail_outbox 보낼 메일"] {
+    uuid id PK "ID"
+    text kind "종류 · INVITE / REVIEW / RESULT"
+    text to_email "받는 이메일"
+    jsonb payload "메일 내용"
+    text idempotency_key UK "중복 방지 키"
+    text status "상태 · PENDING / SENT / FAILED"
+    int attempt_count "시도 횟수"
+    timestamptz next_attempt_at "다음 시도 시각 · 1분 5분 30분"
+    text last_error "마지막 오류"
+    timestamptz sent_at "보낸 시각"
+    timestamptz created_at "만든 시각"
+  }

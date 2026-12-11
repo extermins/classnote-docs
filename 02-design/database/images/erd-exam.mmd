@@ -1,0 +1,152 @@
+%% ERD 3: 분류·문제·시험 — 수정 후 SVG를 다시 생성하세요 (04-conventions/docs/writing-guide.md 참고)
+erDiagram
+  academies["academies 학원"]
+  classes["classes 반"]
+  users["users 회원"]
+  subject_groups ||--|{ subjects : ""
+  subjects ||--|{ units : ""
+  units ||--o{ sub_units : ""
+  academies ||--o{ categories : ""
+  categories ||--o{ sub_categories : ""
+  academies ||--o{ questions : ""
+  units ||--o{ questions : "필수"
+  sub_units |o--o{ questions : "선택"
+  categories ||--o{ questions : "필수"
+  sub_categories |o--o{ questions : "선택"
+  questions |o--o{ question_images : ""
+  academies ||--o{ exam_papers : ""
+  exam_papers ||--|{ exam_paper_questions : ""
+  questions ||--o{ exam_paper_questions : ""
+  exam_papers ||--o{ exams : ""
+  classes ||--o{ exams : ""
+  exams ||--o{ exam_attempts : "채점 시작 때 생성"
+  users ||--o{ exam_attempts : "학생"
+  exam_attempts ||--o{ answer_results : ""
+  exam_paper_questions ||--o{ answer_results : ""
+  users ||--o{ review_marks : "학생"
+  questions ||--o{ review_marks : ""
+  subject_groups["subject_groups 교과"] {
+    uuid id PK "ID"
+    text code UK "코드"
+    text name "이름"
+    int sort_order "표시 순서"
+  }
+  subjects["subjects 과목"] {
+    uuid id PK "ID"
+    uuid subject_group_id FK "교과"
+    text code UK "코드"
+    text name "이름"
+    int sort_order "표시 순서"
+  }
+  units["units 세부단원"] {
+    uuid id PK "ID"
+    uuid subject_id FK "과목"
+    text code UK "코드"
+    text name "이름"
+    int sort_order "표시 순서"
+  }
+  sub_units["sub_units 세부분류"] {
+    uuid id PK "ID"
+    uuid unit_id FK "세부단원"
+    text code UK "코드"
+    text name "이름"
+    int sort_order "표시 순서"
+  }
+  categories["categories 유형"] {
+    uuid id PK "ID"
+    uuid academy_id FK "학원"
+    text name "이름"
+    timestamptz created_at "만든 시각"
+    timestamptz updated_at "고친 시각"
+  }
+  sub_categories["sub_categories 세부유형"] {
+    uuid id PK "ID"
+    uuid category_id FK "유형"
+    text name "이름"
+    timestamptz created_at "만든 시각"
+    timestamptz updated_at "고친 시각"
+  }
+  questions["questions 문제"] {
+    uuid id PK "ID"
+    uuid academy_id FK "학원"
+    uuid created_by_id FK "만든 사람"
+    text type "문제 유형 · MULTIPLE / SHORT / ESSAY"
+    text difficulty "난이도 · HIGH / MEDIUM / LOW (상/중/하)"
+    jsonb body "본문 · Tiptap JSON"
+    jsonb choices "보기 · 객관식 2~5개"
+    int_array correct_choices "정답 보기 번호 · 객관식"
+    jsonb answer "정답 · 단답형·서술형"
+    jsonb explanation "해설"
+    text search_text "검색용 텍스트"
+    uuid unit_id FK "세부단원 · 필수"
+    uuid sub_unit_id FK "세부분류 · 선택"
+    uuid category_id FK "유형 · 필수"
+    uuid sub_category_id FK "세부유형 · 선택"
+    uuid updated_by_id FK "마지막으로 고친 사람 · US-013"
+    timestamptz created_at "만든 시각"
+    timestamptz updated_at "고친 시각"
+  }
+  question_images["question_images 문제 이미지"] {
+    uuid id PK "ID"
+    uuid academy_id FK "학원"
+    uuid question_id FK "문제 · 저장 전에는 없음"
+    uuid uploaded_by_id FK "올린 사람"
+    text s3_key "S3 위치"
+    text content_type "파일 형식 · JPG / PNG"
+    int size_bytes "파일 크기 · 5MB 이하"
+    timestamptz created_at "만든 시각"
+    timestamptz updated_at "고친 시각"
+  }
+  exam_papers["exam_papers 시험지"] {
+    uuid id PK "ID"
+    uuid academy_id FK "학원"
+    uuid created_by_id FK "만든 사람"
+    text name "시험지 이름 · 1~50자"
+    timestamptz created_at "만든 시각"
+    timestamptz updated_at "고친 시각"
+  }
+  exam_paper_questions["exam_paper_questions 시험지 문제"] {
+    uuid id PK "ID"
+    uuid exam_paper_id FK "시험지"
+    uuid question_id FK "문제"
+    int position "순서"
+    int points "배점 · 1~100"
+    text margin "여백 · NONE / SMALL / MEDIUM / LARGE"
+    timestamptz created_at "만든 시각"
+    timestamptz updated_at "고친 시각"
+  }
+  exams["exams 시험"] {
+    uuid id PK "ID"
+    uuid exam_paper_id FK "시험지"
+    uuid class_id FK "반"
+    date exam_date "시험 날짜"
+    text mode "응시 방식 · PAPER (FR-057)"
+    timestamptz published_at "결과 공개 시각"
+    uuid last_graded_by_id FK "마지막으로 채점한 사람 · US-017"
+    timestamptz last_graded_at "마지막으로 채점한 시각"
+    uuid created_by_id FK "만든 사람"
+    timestamptz created_at "만든 시각"
+    timestamptz updated_at "고친 시각"
+  }
+  exam_attempts["exam_attempts 응시"] {
+    uuid id PK "ID"
+    uuid exam_id FK "시험"
+    uuid student_id FK "학생"
+    boolean is_absent "미응시 여부"
+    timestamptz created_at "만든 시각"
+    timestamptz updated_at "고친 시각"
+  }
+  answer_results["answer_results 채점 결과"] {
+    uuid id PK "ID"
+    uuid exam_attempt_id FK "응시"
+    uuid exam_paper_question_id FK "시험지 문제"
+    boolean is_correct "맞음 여부"
+    timestamptz created_at "만든 시각"
+    timestamptz updated_at "고친 시각"
+  }
+  review_marks["review_marks 복습 완료"] {
+    uuid id PK "ID"
+    uuid student_id FK "학생"
+    uuid question_id FK "문제"
+    timestamptz created_at "만든 시각"
+  }

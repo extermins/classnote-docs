@@ -1,0 +1,91 @@
+%% ERD 2: 학원·소속·반 — 수정 후 SVG를 다시 생성하세요 (04-conventions/docs/writing-guide.md 참고)
+erDiagram
+  admins["admins 관리자"]
+  users["users 회원"]
+  users ||--o{ memberships : ""
+  academies ||--|{ memberships : ""
+  academies |o--o| academy_certificates : "가입 중에는 없음"
+  academies ||--o{ academy_reviews : ""
+  admins ||--o{ academy_reviews : "처리"
+  academies ||--o{ invitations : ""
+  users ||--o{ invitations : "받음"
+  academies ||--o{ classes : ""
+  classes ||--o{ class_teachers : ""
+  users ||--o{ class_teachers : "강사"
+  classes ||--o{ enrollments : ""
+  users ||--o{ enrollments : "학생"
+  academies["academies 학원"] {
+    uuid id PK "ID"
+    text name "학원 이름 · 1~30자"
+    text business_number "사업자등록번호 · P-016 중복 허용"
+    text status "승인 상태 · PENDING / APPROVED / REJECTED"
+    timestamptz submitted_at "제출 시각 · 다시 제출 포함"
+    timestamptz created_at "만든 시각"
+    timestamptz updated_at "고친 시각"
+  }
+  academy_certificates["academy_certificates 학원 등록증"] {
+    uuid id PK "ID"
+    uuid academy_id FK,UK "학원 · 가입 전에는 없음"
+    text s3_key "S3 위치"
+    text file_name "파일 이름"
+    text content_type "파일 형식 · PDF / JPG / PNG"
+    int size_bytes "파일 크기 · 10MB 이하"
+    timestamptz created_at "만든 시각"
+    timestamptz updated_at "고친 시각"
+  }
+  academy_reviews["academy_reviews 승인 기록"] {
+    uuid id PK "ID"
+    uuid academy_id FK "학원"
+    uuid admin_id FK "처리한 관리자"
+    text result "결과 · APPROVED / REJECTED"
+    text reason "반려 사유 · 1~200자"
+    timestamptz created_at "만든 시각"
+  }
+  memberships["memberships 소속"] {
+    uuid id PK "ID"
+    uuid user_id FK "회원"
+    uuid academy_id FK "학원"
+    text role "역할 · OWNER / STAFF / TEACHER / STUDENT"
+    text status "소속 상태 · ACTIVE / REMOVED"
+    timestamptz joined_at "소속된 시각"
+    timestamptz removed_at "내보낸 시각"
+    uuid removed_by_id FK "내보낸 사람"
+    timestamptz created_at "만든 시각"
+    timestamptz updated_at "고친 시각"
+  }
+  invitations["invitations 초대"] {
+    uuid id PK "ID"
+    uuid academy_id FK "학원"
+    uuid invitee_user_id FK "받는 회원"
+    uuid invited_by_id FK "보낸 사람"
+    text role "역할 · STAFF / TEACHER / STUDENT"
+    text status "상태 · PENDING / ACCEPTED / REJECTED"
+    timestamptz expires_at "만료 시각 · 보내고 7일"
+    timestamptz responded_at "응답한 시각"
+    timestamptz created_at "만든 시각"
+    timestamptz updated_at "고친 시각"
+  }
+  classes["classes 반"] {
+    uuid id PK "ID"
+    uuid academy_id FK "학원"
+    text name "반 이름 · 1~30자"
+    text status "상태 · ACTIVE / ENDED"
+    timestamptz ended_at "종료한 시각"
+    timestamptz created_at "만든 시각"
+    timestamptz updated_at "고친 시각"
+  }
+  class_teachers["class_teachers 담당"] {
+    uuid id PK "ID"
+    uuid class_id FK "반"
+    uuid user_id FK "강사"
+    timestamptz created_at "만든 시각"
+  }
+  enrollments["enrollments 수강"] {
+    uuid id PK "ID"
+    uuid class_id FK "반"
+    uuid user_id FK "학생"
+    date start_date "시작일"
+    date end_date "종료일 · 없으면 수강 중"
+    timestamptz created_at "만든 시각"
+    timestamptz updated_at "고친 시각"
+  }
