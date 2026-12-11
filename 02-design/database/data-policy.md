@@ -60,7 +60,16 @@
 | `login_failures` | (`ip`, `created_at`) | IP 제한 |
 | `mail_outbox` | (`status`, `next_attempt_at`) | 보낼 메일 찾기 |
 | `refresh_tokens` | (`user_id`), (`family_id`) | 다른 기기 로그아웃, 재사용 감지 |
+| `exam_papers` | (`academy_id`, `created_at`) | 시험지 목록 |
+| `question_images` | (`question_id`), `question_id`가 없는 행의 (`created_at`) | 문제의 이미지 불러오기, 저장하지 않은 이미지 정리 (P-030) |
+| `academy_certificates` | `academy_id`가 없는 행의 (`created_at`) | 가입에 쓰지 않은 등록증 정리 |
+| `invitations` | (`academy_id`, `created_at`), (`invitee_user_id`, `status`) | 보낸 초대 목록, 받은 초대 목록 |
+| `academies` | (`status`, `submitted_at`) | 관리자의 상태별 학원 목록 (P-023) |
+| `class_teachers` | (`user_id`) | 강사의 담당 반 확인 (권한 검사) |
+| `enrollments` | (`user_id`) | 학생의 수강 반, 내보낼 때 배정 해제 |
 
+- PostgreSQL은 외래 키에 인덱스를 저절로 만들지 않는다. 위 표와 유니크 제약에 없는 외래 키로 자주 찾게 되면 인덱스를 더한다
+- "행의"라고 쓴 것은 조건을 붙인 부분 인덱스다 (Prisma 스키마로 만들 수 없으면 마이그레이션 SQL에 직접 쓴다)
 - 성능 기준(NFR-008~NFR-012)을 재서 느린 쿼리가 있으면 인덱스를 더한다
 
 ## 기초 데이터와 시험용 데이터
