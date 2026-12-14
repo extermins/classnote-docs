@@ -6,6 +6,7 @@
 |---|---|---|---|
 | 언어 | TypeScript | | ADR 0005 |
 | 프론트 | Next.js (App Router), React | | ADR 0005 |
+| 화면 스타일 | Tailwind CSS, shadcn/ui (Radix UI) | | [fe 코드 구조](../../04-conventions/code/fe.md) |
 | 문제 에디터 | Tiptap, MathLive, KaTeX(mhchem) | | ADR 0003 |
 | 백엔드 | Node.js, Express | | ADR 0005 |
 | 인증 | JWT access token + Refresh Token Rotation | | ADR 0004 |

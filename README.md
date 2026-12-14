@@ -6,7 +6,7 @@ classnote 프로젝트 기획서 저장소입니다.
 
 | 폴더 | 내용 |
 |---|---|
-| [00-overview](00-overview/) | 프로젝트 헌장, 로드맵 |
+| [00-overview](00-overview/) | 프로젝트 헌장, 로드맵, 구현 계획 |
 | [01-planning](01-planning/) | 요구사항, 유저 스토리, 정책 |
 | [02-design](02-design/) | 아키텍처, 도메인, DB, 인증, API, 화면 |
 | [03-adr](03-adr/) | 기술 결정 기록 (Architecture Decision Record) |

@@ -8,6 +8,7 @@
 |---|---|---|
 | [project-charter.md](project-charter.md) | 프로젝트를 시작할 때. 목표나 대상 사용자가 바뀔 때만 수정 | 거의 안 바뀜 |
 | [roadmap.md](roadmap.md) | 마일스톤을 정하거나 일정·범위가 바뀔 때 | 자주 바뀜 |
+| [implementation-plan.md](implementation-plan.md) | 개발 순서를 바꾸거나 Issue를 만들 때 | 개발 중 자주 바뀜 |
 
 ## 작성 형식
 - **charter**는 짧게 씁니다. 한 화면에 들어오는 분량이 좋습니다.
